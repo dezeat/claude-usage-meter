@@ -53,12 +53,12 @@
     ]
   },
   "devDependencies": {
-    "@types/node": "^25.9.5",
+    "@types/node": "^25.9.12",
     "husky": "^9.1.7",
-    "lint-staged": "^17.3.0",
+    "lint-staged": "^17.6.2",
     "oxlint": "^1.79.0",
     "oxlint-tsgolint": "^7.0.2001",
-    "prettier": "^3.9.6",
+    "prettier": "^3.10.1",
     "typescript": "^7.0.2"
   }
 }
