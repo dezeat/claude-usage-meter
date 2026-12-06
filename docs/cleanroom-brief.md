@@ -164,10 +164,22 @@ Consequences:
   (since 2.1.336); the full window is `total_input_tokens / context_window_size`.
   Label which one is shown.
 - **Live sessions** come from `~/.claude/sessions/`, not from a home-made
-  heartbeat.
+  heartbeat. The docs state its purpose (one file per running session, removed
+  on exit, crash leftovers cleared on next launch) but not its schema: read only
+  presence, `sessionId` and `pid`, check the process is alive, and hide the
+  count if the directory is unreadable.
 - **Cost components** an estimate must account for, or flag as not covered:
-  token classes incl. 5m/1h cache writes, fast-mode `speed`, `inference_geo`
-  (data-residency multiplier), and server tool requests (web search, fetch).
+  - token classes, with 5m and 1h cache writes priced separately;
+  - fast mode (`usage.speed`): absolute per-model rates, not a multiplier, so
+    the price table has a speed dimension;
+  - data residency (`usage.inference_geo`): Claude Code multiplies list price by
+    1.1 for residency-billed responses; only `global` has been observed, so any
+    other value is flagged, not guessed;
+  - server tool requests (`usage.server_tool_use`): counted and shown, but not
+    priced, since Claude Code's docs give no rate;
+  - `usage.service_tier`: only `standard` observed; any other value is flagged.
+- **`~/.claude/stats-cache.json`** is documented as `/usage` totals but absent
+  on a current install and has no stated schema. It is not a data source.
 - **Org rates.** Under managed `modelPricing` the payload cost uses org rates
   while a list-price estimate does not; the two are never mixed in one figure.
 - **No hook carries rate limits**, and the statusline payload reaches no hook.
